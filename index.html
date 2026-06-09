@@ -1,0 +1,442 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bezpečně na internetu | Amateri.com</title>
+<meta name="description" content="Praktický průvodce bezpečností při online seznamování. Jak se chránit před podvodníky, bezpečně si dopisovat, chodit na schůzky a poznat varovné signály — na Amateri i kdekoli na internetu.">
+<meta name="robots" content="index,follow">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="cs_CZ">
+<meta property="og:site_name" content="Amateri.com">
+<meta property="og:title" content="Bezpečně na internetu — průvodce pro bezpečné seznamování">
+<meta property="og:description" content="Jak se chránit před podvodníky, bezpečně si dopisovat a chodit na schůzky. Praktické rady pro každého, kdo se seznamuje online.">
+<style>
+  :root{
+    --bg:#0f0d10;
+    --bg-soft:#1a161b;
+    --card:#181419;
+    --card-2:#211b22;
+    --line:#312a33;
+    --text:#ece7ed;
+    --muted:#a89eaa;
+    --red:#e0245e;
+    --red-soft:#ff4f7e;
+    --red-dim:rgba(224,36,94,.12);
+    --amber:#f0a830;
+    --amber-dim:rgba(240,168,48,.12);
+    --green:#3ad29f;
+    --radius:16px;
+    --maxw:920px;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--text);
+    font:16px/1.7 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:var(--red-soft);text-decoration:none}
+  a:hover{text-decoration:underline}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 20px}
+
+  /* HERO */
+  header.hero{
+    background:radial-gradient(120% 140% at 50% 0%,#2a1620 0%,var(--bg) 60%);
+    border-bottom:1px solid var(--line);
+    padding:54px 0 40px;
+    text-align:center;
+  }
+  .brand{
+    display:inline-flex;align-items:center;gap:8px;
+    font-weight:700;letter-spacing:.5px;font-size:14px;
+    color:var(--muted);text-transform:uppercase;
+  }
+  .brand b{color:var(--red-soft)}
+  .hero h1{
+    font-size:clamp(28px,5vw,44px);line-height:1.15;margin:18px 0 12px;
+    letter-spacing:-.5px;
+  }
+  .hero p.lead{
+    color:var(--muted);font-size:clamp(16px,2.5vw,19px);
+    max-width:640px;margin:0 auto;
+  }
+  .pills{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:26px}
+  .pills a{
+    background:var(--card-2);border:1px solid var(--line);
+    color:var(--text);padding:8px 14px;border-radius:999px;font-size:14px;
+    transition:.15s;
+  }
+  .pills a:hover{border-color:var(--red);text-decoration:none;color:var(--red-soft)}
+
+  /* SECTIONS */
+  main{padding:10px 0 60px}
+  section{padding:38px 0 6px;border-top:1px solid var(--line)}
+  section:first-child{border-top:none}
+  .sec-head{display:flex;align-items:center;gap:14px;margin-bottom:6px}
+  .sec-ico{
+    flex:0 0 46px;width:46px;height:46px;border-radius:12px;
+    display:grid;place-items:center;font-size:22px;
+    background:var(--red-dim);border:1px solid var(--line);
+  }
+  h2{font-size:clamp(22px,3.5vw,28px);margin:0;letter-spacing:-.3px}
+  h3{font-size:18px;margin:26px 0 6px}
+  section>.wrap>p{color:#cfc7d1}
+  .muted{color:var(--muted)}
+
+  /* CARDS / TIPS */
+  .grid{display:grid;gap:14px;margin:20px 0}
+  @media(min-width:640px){.grid.two{grid-template-columns:1fr 1fr}}
+  .tip{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    padding:18px 18px 16px;
+  }
+  .tip h4{margin:0 0 6px;font-size:16.5px;display:flex;gap:9px;align-items:flex-start}
+  .tip h4 .b{color:var(--red-soft)}
+  .tip p{margin:6px 0 0;color:#cfc7d1;font-size:15px}
+
+  /* CALLOUTS */
+  .callout{
+    border-radius:var(--radius);padding:18px 20px;margin:22px 0;
+    border:1px solid var(--line);background:var(--card-2);
+  }
+  .callout.warn{border-color:rgba(240,168,48,.4);background:var(--amber-dim)}
+  .callout.danger{border-color:rgba(224,36,94,.45);background:var(--red-dim)}
+  .callout .t{font-weight:700;margin:0 0 6px;display:flex;gap:8px;align-items:center}
+  .callout p{margin:0;color:#e6dfe8}
+
+  /* RED FLAGS LIST */
+  ul.flags{list-style:none;padding:0;margin:16px 0;display:grid;gap:10px}
+  ul.flags li{
+    background:var(--card);border:1px solid var(--line);border-left:3px solid var(--red);
+    border-radius:10px;padding:12px 14px;font-size:15px;
+  }
+  ul.clean{padding-left:20px}
+  ul.clean li{margin:8px 0}
+
+  /* RULES */
+  .rules{display:grid;gap:12px;margin:18px 0;counter-reset:r}
+  .rule{
+    display:flex;gap:14px;background:var(--card);border:1px solid var(--line);
+    border-radius:12px;padding:14px 16px;
+  }
+  .rule .n{
+    flex:0 0 30px;height:30px;border-radius:8px;background:var(--red-dim);
+    color:var(--red-soft);font-weight:700;display:grid;place-items:center;font-size:14px;
+  }
+  .rule b{display:block;margin-bottom:2px}
+  .rule span{color:#cfc7d1;font-size:15px}
+
+  /* STEPS */
+  ol.steps{counter-reset:s;list-style:none;padding:0;margin:18px 0;display:grid;gap:12px}
+  ol.steps li{
+    background:var(--card);border:1px solid var(--line);border-radius:12px;
+    padding:14px 16px 14px 52px;position:relative;
+  }
+  ol.steps li::before{
+    counter-increment:s;content:counter(s);
+    position:absolute;left:14px;top:13px;width:26px;height:26px;border-radius:50%;
+    background:var(--red);color:#fff;font-weight:700;display:grid;place-items:center;font-size:14px;
+  }
+
+  /* FAQ */
+  details{
+    background:var(--card);border:1px solid var(--line);border-radius:12px;
+    padding:0 16px;margin:10px 0;
+  }
+  details summary{
+    cursor:pointer;padding:14px 0;font-weight:600;list-style:none;
+    display:flex;justify-content:space-between;gap:12px;
+  }
+  details summary::-webkit-details-marker{display:none}
+  details summary::after{content:"+";color:var(--red-soft);font-size:20px;line-height:1}
+  details[open] summary::after{content:"–"}
+  details .a{padding:0 0 14px;color:#cfc7d1}
+
+  /* CTA / REPORT */
+  .report{
+    background:linear-gradient(135deg,#241019,#1a131c);
+    border:1px solid rgba(224,36,94,.4);border-radius:var(--radius);
+    padding:26px;margin:30px 0 0;text-align:center;
+  }
+  .report h2{margin-bottom:8px}
+  .btn{
+    display:inline-block;margin-top:14px;background:var(--red);color:#fff;
+    padding:12px 22px;border-radius:999px;font-weight:600;
+  }
+  .btn:hover{background:var(--red-soft);text-decoration:none}
+
+  footer{border-top:1px solid var(--line);padding:30px 0 50px;color:var(--muted);font-size:14px;text-align:center}
+  footer p{margin:6px 0}
+  .src{font-size:12.5px;color:#7d7382;max-width:680px;margin:14px auto 0;line-height:1.6}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="brand">🔒 <span>Amateri</span><b>.com</b> &nbsp;·&nbsp; bezpečnost</div>
+    <h1>Bezpečně na internetu</h1>
+    <p class="lead">Seznamovat se online je vzrušující — ale když poznáváš někoho nového, vždycky dávej pozor na sebe. Tady najdeš praktické rady, jak si bezpečně dopisovat, chodit na schůzky a včas poznat podvodníka. Platí na Amateri i kdekoli jinde na internetu.</p>
+    <nav class="pills">
+      <a href="#online">Bezpečnost online</a>
+      <a href="#podvody">Podvodníci a „romance scam"</a>
+      <a href="#schuzka">Osobní setkání</a>
+      <a href="#zdravi">Zdraví a souhlas</a>
+      <a href="#pravidla">Pravidla komunity</a>
+      <a href="#nahlasit">Co nahlásit</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<!-- 1. BEZPEČNOST ONLINE -->
+<section id="online">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-ico">💬</div>
+      <h2>Bezpečnost online</h2>
+    </div>
+    <p>Ať si vyměňujete první zprávy, nebo se chystáte na schůzku, na prvním místě měj vždy svou bezpečnost. Chování druhých sice neovlivníš, ale tohle ti pomůže zůstat v klidu a v bezpečí.</p>
+
+    <div class="grid two">
+      <div class="tip">
+        <h4><span class="b">›</span> Nikdy neposílej peníze ani platební údaje</h4>
+        <p>Neposílej peníze — ať už převodem, přes platební služby nebo aplikaci v telefonu — a to ani když druhý tvrdí, že je v nouzi. Transakci bývá prakticky nemožné zrušit nebo dopátrat. Neinvestuj a nezakládej účty na službách a stránkách, které ti někdo doporučí. Nikdy nesdílej údaje, kterými by se dalo dostat k tvým financím. Pokud tě někdo žádá o peníze, <a href="#nahlasit">nahlas nám to</a>.</p>
+      </div>
+      <div class="tip">
+        <h4><span class="b">›</span> Chraň své osobní údaje</h4>
+        <p>Nesdílej s lidmi, které neznáš, rodné číslo, adresu domů nebo do práce ani podrobnosti o své denní rutině (třeba že každé pondělí chodíš do stejného fitka). Pokud máš děti, omez informace o nich — fotky, jména, věk, kam chodí do školy — zvlášť na začátku komunikace.</p>
+      </div>
+      <div class="tip">
+        <h4><span class="b">›</span> Zůstaň na platformě</h4>
+        <p>Když někoho nového poznáváš, drž konverzaci na Amateri. Zprávy v rámci platformy procházejí našimi bezpečnostními kontrolami — proto se lidé s nečistými úmysly často snaží co nejrychleji přesunout chat do SMS, na WhatsApp, Telegram, e-mail nebo telefon.</p>
+      </div>
+      <div class="tip">
+        <h4><span class="b">›</span> Pozor na vztahy na dálku</h4>
+        <p>Měj se na pozoru před lidmi, kteří tvrdí, že jsou z tvé země, ale někde „uvázli" — zvlášť když prosí o peníze na cestu domů. Buď opatrný u kohokoli, s kým ses ještě nepotkal osobně ani přes videohovor. Když se někdo vyhýbá tvým otázkám nebo tě tlačí do vážného vztahu, aniž byste se poznali, je to velká výstraha.</p>
+      </div>
+    </div>
+
+    <div class="callout danger">
+      <p class="t">⚠️ Zlaté pravidlo</p>
+      <p>Nikdy neposílej peníze ani dárky někomu, koho jsi nepotkal osobně. Žádná opravdová známost po pár dnech chatu nepotřebuje tvou kartu, kryptopeněženku ani kód z dárkové karty.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 2. PODVODY / ROMANCE SCAM -->
+<section id="podvody">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-ico">🎭</div>
+      <h2>Podvodníci a „romance scam"</h2>
+    </div>
+    <p>Miliony lidí se seznamují online — a část z nich místo lásky narazí na podvodníka, který se je snaží přimět poslat peníze. „Romance scam" funguje pořád stejně: podvodník si vytvoří falešný profil, vybuduje si tvou důvěru (klidně si píšete několikrát denně) a pak si vymyslí příběh a požádá o peníze.</p>
+
+    <h3>Jaké příběhy podvodníci vyprávějí</h3>
+    <p class="muted">Svůj příběh přizpůsobí tomu, co podle nich na tebe zabere. Nejčastěji uvidíš tyhle vzorce:</p>
+    <div class="grid">
+      <div class="tip">
+        <h4><span class="b">›</span> „Nemůžu se s tebou potkat osobně"</h4>
+        <p>Tvrdí, že žije nebo cestuje v zahraničí, pracuje na ropné plošině, slouží v armádě nebo je u mezinárodní organizace. Vždycky existuje důvod, proč nejde videohovor ani osobní setkání.</p>
+      </div>
+      <div class="tip">
+        <h4><span class="b">›</span> „Potřebuju od tebe peníze"</h4>
+        <p>Jakmile získá důvěru, požádá o pomoc s léčbou (svojí nebo příbuzného), s letenkou za tebou, s vízy nebo s „poplatky, aby se dostal z problémů". Někdy ti naopak nabídne, že tě naučí investovat do kryptoměn.</p>
+      </div>
+      <div class="tip">
+        <h4><span class="b">›</span> „Pošli to takhle"</h4>
+        <p>Chce peníze rychle a způsobem, který se těžko vrací: bankovním převodem přes Western Union nebo MoneyGram, jako kód z dárkové karty (Amazon, Google Play, iTunes, Steam), přes platební appku nebo v kryptoměně. Tlačí tě, ať jednáš hned. To je ten podvod.</p>
+      </div>
+    </div>
+
+    <h3>Varovné signály — kdy zbystřit</h3>
+    <ul class="flags">
+      <li>Vyznává ti lásku nezvykle rychle, ještě než jste se vůbec potkali.</li>
+      <li>Hned tě láká pryč z Amateri na soukromý chat, e-mail nebo telefon.</li>
+      <li>Pořád existuje důvod, proč nemůže na videohovor ani na schůzku.</li>
+      <li>Jeho příběh nesedí dohromady nebo se v detailech mění.</li>
+      <li>Dříve nebo později přijde žádost o peníze — vždy „naléhavá".</li>
+      <li>Profilové fotky vypadají jako z modelingu nebo z fotobanky.</li>
+    </ul>
+
+    <h3>Jak se nenechat napálit</h3>
+    <ol class="steps">
+      <li><b>Ověř si fotku.</b> Udělej zpětné vyhledávání profilové fotky (Google Obrázky). Patří k jinému jménu nebo k údajům, které nesedí? To je znak podvodu.</li>
+      <li><b>Vygoogli jeho „příběh".</b> Zadej typ profese plus slovo „scammer" nebo „podvod" — třeba „ropná plošina podvod". Podobné historky popisují i jiní lidé.</li>
+      <li><b>Promluv s někým, komu věříš.</b> Mají kamarádi nebo rodina obavy z tvé nové známosti? Pohled zvenčí často odhalí, co sám nevidíš.</li>
+      <li><b>Při podezření přestaň komunikovat</b> a člověka <a href="#nahlasit">nahlas a zablokuj</a>.</li>
+    </ol>
+
+    <div class="callout warn">
+      <p class="t">💸 Když už jsi peníze poslal</p>
+      <p>Pokud jsi podvodníkovi zaplatil dárkovou kartou, převodem, kartou nebo kryptoměnou, <b>ihned kontaktuj svou banku nebo danou společnost</b>, řekni jim, že šlo o podvod, a požádej o vrácení peněz. Pak nám podvod nahlas — pomůžeš tím chránit ostatní.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 3. OSOBNÍ SETKÁNÍ -->
+<section id="schuzka">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-ico">📍</div>
+      <h2>Osobní setkání</h2>
+    </div>
+    <p>Když dojde na první schůzku, pár jednoduchých zásad ti dá klid v duši — a možnost kdykoli odejít.</p>
+
+    <div class="grid two">
+      <div class="tip">
+        <h4><span class="b">›</span> Nikam nespěchej</h4>
+        <p>Dej si načas a druhého člověka si před setkáním líp oťukej. Klidně se ptej — odhalíš tím případné varovné signály. Před prvním setkáním bývá fajn si zavolat nebo udělat videohovor.</p>
+      </div>
+      <div class="tip">
+        <h4><span class="b">›</span> Potkejte se na veřejnosti</h4>
+        <p>Prvních pár schůzek absolvuj na veřejném, rušném místě — nikdy u tebe doma, u protějšku ani na jiném soukromém místě. Pokud tě někdo tlačí jít rovnou „do soukromí", schůzku radši ukonči.</p>
+      </div>
+      <div class="tip">
+        <h4><span class="b">›</span> Řekni o plánech blízkým</h4>
+        <p>Dej kamarádům nebo rodině vědět, kam a kdy jdeš. Měj nabitý telefon. Zvaž, jestli nechceš někomu, komu věříš, během schůzky sdílet svou polohu přes funkce v telefonu.</p>
+      </div>
+      <div class="tip">
+        <h4><span class="b">›</span> Dopravu si řeš sám</h4>
+        <p>Měj pod kontrolou, jak se na schůzku dostaneš a jak z ní — ať můžeš odejít, kdykoli budeš chtít. Pokud řídíš, měj záložní plán (taxi appka, kamarád, který tě vyzvedne).</p>
+      </div>
+      <div class="tip">
+        <h4><span class="b">›</span> Znej své limity</h4>
+        <p>Drogy a alkohol ovlivňují úsudek i ostražitost. Pokud tě někdo tlačí pít nebo brát víc, než ti vyhovuje, stůj si za svým a schůzku ukonči.</p>
+      </div>
+      <div class="tip">
+        <h4><span class="b">›</span> Hlídej si pití a věci</h4>
+        <p>Přijímej jen nápoje, které ti nalévá nebo podává přímo obsluha. Řada látek vsypávaných do nápojů je bez barvy, chuti i zápachu. Telefon, peněženku a věci s osobními údaji měj pořád u sebe.</p>
+      </div>
+    </div>
+
+    <div class="callout warn">
+      <p class="t">🚪 Když ti to není příjemné, odejdi</p>
+      <p>Předčasně ukončit schůzku je naprosto v pořádku — dokonce to doporučujeme. Pokud ti instinkt říká, že něco není v pořádku, nebo se necítíš bezpečně, požádej o pomoc obsluhu nebo barmana.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 4. ZDRAVÍ A SOUHLAS -->
+<section id="zdravi">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-ico">❤️</div>
+      <h2>Sexuální zdraví a souhlas</h2>
+    </div>
+    <p>Amateri je komunita dospělých. Když dojde na intimní sblížení, patří k němu zodpovědnost vůči sobě i druhému.</p>
+
+    <div class="grid two">
+      <div class="tip">
+        <h4><span class="b">›</span> Chraň se</h4>
+        <p>Kondom při správném a důsledném používání výrazně snižuje riziko přenosu pohlavních nemocí včetně HIV. Některé nemoci (opar, HPV) se ale přenášejí i dotykem kůže. Před částí z nich chrání očkování.</p>
+      </div>
+      <div class="tip">
+        <h4><span class="b">›</span> Znej svůj zdravotní stav</h4>
+        <p>Ne všechny pohlavní nemoci se projeví příznaky. Pravidelné testování ti dá jistotu, na čem jsi, a brání dalšímu šíření.</p>
+      </div>
+      <div class="tip">
+        <h4><span class="b">›</span> Proberte to</h4>
+        <p>Než přejdete k intimnostem, otevřeně si promluvte o sexuálním zdraví a testování. Komunikace je základ.</p>
+      </div>
+      <div class="tip">
+        <h4><span class="b">›</span> Souhlas je nadevše</h4>
+        <p>Veškerá sexuální aktivita musí začínat souhlasem a průběžně se o něm ujišťovat. Souhlas lze kdykoli odvolat — sex nikdy nikomu nedlužíš. Když je druhý nejistý nebo pod vlivem a souhlas dát nemůže, nepokračuj.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 5. PRAVIDLA KOMUNITY -->
+<section id="pravidla">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-ico">📜</div>
+      <h2>Pravidla komunity</h2>
+    </div>
+    <p>Chceme, aby Amateri bylo zábavné, bezpečné a otevřené místo, kde může každý být sám sebou a poznávat ostatní. Tahle pravidla platí v aplikaci i mimo ni. Jejich porušení může vést k varování až po zrušení účtu.</p>
+
+    <div class="rules">
+      <div class="rule"><div class="n">1</div><div><b>Respektuj hranice</b><span>Souhlas je základ každé interakce. Co je v soukromé konverzaci v pořádku se souhlasem všech, nepatří tam, kde to nikdo nechce vidět.</span></div></div>
+      <div class="rule"><div class="n">2</div><div><b>Sdílej opatrně</b><span>Nezveřejňuj cizí osobní údaje, telefonní čísla, e-maily ani bankovní údaje. Dávej pozor na podvody a výzvy k posílání peněz.</span></div></div>
+      <div class="rule"><div class="n">3</div><div><b>Žádné násilí</b><span>Zakázaný je obsah zobrazující krev, smrt, násilí nebo glorifikující sebepoškozování.</span></div></div>
+      <div class="rule"><div class="n">4</div><div><b>Navazuj spojení, ne obchod</b><span>Amateri neslouží k propagaci, prodeji, shánění sledujících ani k nabízení placených eskort služeb.</span></div></div>
+      <div class="rule"><div class="n">5</div><div><b>Buď prostě ty</b><span>Žádné falešné účty a žádné vydávání se za někoho jiného.</span></div></div>
+      <div class="rule"><div class="n">6</div><div><b>Komunikuj s respektem</b><span>Obtěžování, výhrůžky, šikana, zastrašování, doxing, sexuální nátlak a vydírání nemají u nás místo. Pro nenávist tady není prostor.</span></div></div>
+      <div class="rule"><div class="n">7</div><div><b>Mysli to dobře</b><span>Jakékoli jednání online i offline, které má někomu ublížit, bereme velmi vážně.</span></div></div>
+      <div class="rule"><div class="n">8</div><div><b>Jen pro dospělé</b><span>Minimální věk je 18 let. Fotky dětí — zvlášť bez doprovodu nebo neoblečených — jsou nepřípustné.</span></div></div>
+      <div class="rule"><div class="n">9</div><div><b>Dodržuj zákony</b><span>Žádný nákup ani prodej drog, padělků nebo pomoc s porušováním zákona. Jakékoli ohrožení nezletilých netolerujeme.</span></div></div>
+      <div class="rule"><div class="n">10</div><div><b>Jeden účet na osobu</b><span>Každý uživatel může mít jen jeden vlastní účet.</span></div></div>
+      <div class="rule"><div class="n">11</div><div><b>Je to tvůj prostor</b><span>Nesdílej cizí fotky ani zprávy bez souhlasu a neporušuj autorská práva.</span></div></div>
+      <div class="rule"><div class="n">12</div><div><b>Hraj fér</b><span>Žádné zneužívání služby, spam, falešné informace, manipulace ani obcházení pravidel.</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 6. NAHLÁSIT -->
+<section id="nahlasit">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-ico">🚩</div>
+      <h2>Co a jak nahlásit</h2>
+    </div>
+    <p>Většinou poznáš, když někdo překročí hranici. Když se to stane, chceme o tom vědět. Zablokuj a nahlas každého, kdo porušuje pravidla nebo překračuje tvoje osobní hranice. Hlášení bereme jako důvěrná. Tady je pár příkladů porušení:</p>
+    <ul class="clean">
+      <li>Žádosti o peníze nebo dary</li>
+      <li>Nezletilí uživatelé</li>
+      <li>Obtěžování, výhrůžky a urážlivé zprávy</li>
+      <li>Nevhodné nebo škodlivé chování během osobního setkání nebo po něm</li>
+      <li>Podvodné a falešné profily</li>
+      <li>Spam nebo nevyžádané nabídky — včetně odkazů na komerční stránky a pokusů prodávat produkty či služby</li>
+    </ul>
+
+    <div class="report">
+      <h2>Něco ti nesedí?</h2>
+      <p class="muted">Profil nahlásíš přímo přes tlačítko u jeho fotky nebo v konverzaci. Když si nejsi jistý, ozvi se podpoře — radši jednou navíc.</p>
+      <a class="btn" href="mailto:podpora@amateri.com">Nahlásit / napsat podpoře</a>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section>
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-ico">❓</div>
+      <h2>Časté otázky</h2>
+    </div>
+    <details>
+      <summary>Jak poznám falešný profil?</summary>
+      <div class="a">Časté znaky: fotky jako z modelingu nebo z fotobanky, prázdný nebo rozporuplný popis, rychlé vyznání lásky, snaha co nejdřív přesunout chat mimo Amateri a vyhýbání se videohovoru. Zkus zpětné vyhledávání profilové fotky — když patří k jinému jménu, je to varovný signál.</div>
+    </details>
+    <details>
+      <summary>Druhá osoba chce přejít na WhatsApp / Telegram. Mám?</summary>
+      <div class="a">Není to samo o sobě důkaz podvodu, ale opatrnost se vyplatí. Konverzace na Amateri prochází bezpečnostními kontrolami — mimo platformu tě nikdo neochrání. Když na přesunu někdo trvá hned po pár zprávách, ber to jako varování.</div>
+    </details>
+    <details>
+      <summary>Co dělat, když mě někdo žádá o peníze?</summary>
+      <div class="a">Neposílej nic — ani „na chvilku", ani „na letenku za tebou". Žádná opravdová známost po pár dnech nepotřebuje tvé peníze. Člověka zablokuj a nahlas. Pokud jsi už zaplatil, ihned kontaktuj banku nebo platební službu a požádej o vrácení.</div>
+    </details>
+    <details>
+      <summary>Chystám se na první schůzku. Na co myslet?</summary>
+      <div class="a">Veřejné a rušné místo, vlastní doprava tam i zpět, nabitý telefon a někdo z blízkých, kdo ví, kde jsi. Když ti něco není příjemné, klidně odejdi — nemusíš to nikomu vysvětlovat.</div>
+    </details>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><b style="color:var(--red-soft)">Amateri.com</b> — bav se, poznávej a buď v bezpečí.</p>
+    <p>Když si nejsi jistý, dej na svůj instinkt. Tvoje bezpečnost je vždy na prvním místě.</p>
+    <p class="src">Tento průvodce vznikl s využitím a adaptací ověřených bezpečnostních doporučení (Tinder Safety Tips, Tinder Community Guidelines a článku Federální obchodní komise USA „What To Know About Romance Scams") upravených pro komunitu Amateri.com. Slouží jako obecná osvěta, nenahrazuje právní ani odborné poradenství.</p>
+  </div>
+</footer>
+
+</body>
+</html>
